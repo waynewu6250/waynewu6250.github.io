@@ -3,6 +3,16 @@
 
 <head>
   <meta charset="utf-8">
+  <!-- Colour mode (Bootstrap 5.3 data-bs-theme); runs before CSS to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <title>Model APEC 2014</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="" name="keywords">
@@ -15,67 +25,51 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900" rel="stylesheet">
 
-  <!-- Bootstrap CSS File -->
+  <!-- Bootstrap 5 -->
   <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Libraries CSS Files -->
   <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/prettyphoto/css/prettyphoto.css" rel="stylesheet">
+  <link href="lib/glightbox/glightbox.min.css" rel="stylesheet">
+  <link href="lib/aos/aos.css" rel="stylesheet">
+  <link href="lib/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link href="lib/hover/hoverex-all.css" rel="stylesheet">
 
   <!-- Main Stylesheet File -->
   <link href="css/style.css" rel="stylesheet">
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.0.0-beta.2.4/assets/owl.carousel.min.css">
-  </link>
-  <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.0.0-beta.2.4/assets/owl.theme.default.min.css">
-  </link>
-  <script src='https://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js'></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.0.0-beta.2.4/owl.carousel.min.js"></script>
-
-  <!-- Swiper v4.1.0 -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/css/swiper.css" rel="stylesheet" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/css/swiper.min.css" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/js/swiper.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/js/swiper.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/js/swiper.esm.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.1.0/js/swiper.esm.bundle.js"></script>
+  <link href="css/refresh.css" rel="stylesheet">
 
 </head>
 
 <body>
   <!------------ Top menus --------------->
   <div id="top"></div>
-  <nav class="navbar navbar-inverse navbar-fixed-top navbar-no-bg" role="navigation">
-    <div class="container" id="cid">
-      <div class="navbar-header">
-        <a href="index.html" class="pull-left" id="calicon">
-          <p><img src="img/Berkeley.png" width=75px height=75px alt="" id="logo_1"></p>
-        </a>
-        <div class="navbar-brand">
-          <a href="index.html">
-            <h2>&nbsp Ting-Wei Wu</h2>
-            <h4 id="graduate">&nbsp Georgia Tech ML & UCB Graduate</h4>
-          </a>
-        </div>
-      </div>
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#top-navbar-1">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="img/Berkeley.png" alt="" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name">Ting-Wei Wu</span>
+          <span class="brand-sub">Georgia Tech ML & UCB Graduate</span>
+        </span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode">
+        <i class="ion-ios7-moon icon-moon" aria-hidden="true"></i>
+        <i class="ion-ios7-sunny icon-sun" aria-hidden="true"></i>
       </button>
-      <!-- Collect the nav links, forms, and other content for toggling -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#top-navbar-1"
+        aria-controls="top-navbar-1" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
       <div class="collapse navbar-collapse" id="top-navbar-1">
-        <ul class="nav navbar-nav navbar-right">
-          <li><a id="scroll-link1" href="index.html#top">Top</a></li>
-          <li><a id="scroll-link2" href="index.html#about-me">About me</a></li>
-          <li><a id="scroll-link3" href="index.html#skills">Skills</a></li>
-          <li><a id="scroll-link4" href="index.html#research">Research</a></li>
-          <li><a id="scroll-link5" href="index.html#projects">Projects</a></li>
-          <li><a id="scroll-link6" href="index.html#activities">Activities</a></li>
-          <li><a id="scroll-link7" href="index.html#album">Album</a></li>
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#top">Top</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about-me">About me</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#research">Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#activities">Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#album">Album</a></li>
         </ul>
       </div>
     </div>
@@ -124,14 +118,14 @@
 
     <div class="container">
       <div class="row">
-        <div class="col-md-8 col-md-offset-2">
-          <img src="img/activities/apec.jpg" class="img-responsive aligncenter" alt="">
+        <div class="col-md-8 offset-md-2">
+          <img src="img/activities/apec.jpg" class="img-fluid aligncenter" alt="">
         </div>
       </div>
       <!--/.row-->
 
       <div class="row">
-        <div class="col-md-10 col-md-offset-1 centered mb">
+        <div class="col-md-10 offset-md-1 centered mb">
           <div class="mt row">
             <div class="col-sm-4">
               <h2><b>80.000</b></h2>
@@ -161,16 +155,16 @@
     <!-------slider------->
     <div id="project-background">
       <div class="container">
-        <h1 class="wow fadeInDown centered mts" style="color: white;"><b>MORE PROJECTS</b></h1>
+        <h1 class="centered mts" data-aos="fade-down" style="color: white;"><b>MORE PROJECTS</b></h1>
         <hr class="mb">
         <!-- 幻燈片內容 -->
-        <div class="swiper-container">
+        <div class="swiper">
           <div class="swiper-wrapper direction-aware">
             <div class="swiper-slide">
-              <div class="container portfo wow fadeInUp" data-mh="blog-posts">
+              <div class="container portfo" data-aos="fade-up" data-mh="blog-posts">
                 <a href="activity-1.html" title="View Post">
                   <div class="imgBox">
-                    <img src="img/activities/ntuee_camp.jpg" class="img-responsive" alt="">
+                    <img src="img/activities/ntuee_camp.jpg" class="img-fluid" alt="">
                     <div class="portfolio-hover-act">
                       <p class="far centered">
                         <b>NTUEE Summer Camp</b> <br><br>
@@ -182,10 +176,10 @@
               </div>
             </div>
             <div class="swiper-slide">
-              <div class="container portfo wow fadeInUp da-item" data-mh="blog-posts">
+              <div class="container portfo da-item" data-aos="fade-up" data-mh="blog-posts">
                 <a href="activity-2.html" title="View Post">
                   <div class="imgBox">
-                    <img src="img/activities/volunteer.jpg" class="img-responsive" alt="">
+                    <img src="img/activities/volunteer.jpg" class="img-fluid" alt="">
                     <div class="portfolio-hover-act">
                       <p class="far centered">
                         <b>Sunny-Coconut Social Volunteering Club</b> <br><br>
@@ -197,10 +191,10 @@
               </div>
             </div>
             <div class="swiper-slide">
-              <div class="container portfo wow fadeInUp da-item" data-mh="blog-posts">
+              <div class="container portfo da-item" data-aos="fade-up" data-mh="blog-posts">
                 <a href="activity-3.html" title="View Post">
                   <div class="imgBox">
-                    <img src="img/activities/i_volunteer.jpg" class="img-responsive" alt="">
+                    <img src="img/activities/i_volunteer.jpg" class="img-fluid" alt="">
                     <div class="portfolio-hover-act">
                       <p class="far centered">
                         <b>International Volunteer Kathmandu, Nepal</b> <br><br>
@@ -212,10 +206,10 @@
               </div>
             </div>
             <div class="swiper-slide">
-              <div class="container portfo wow fadeInUp da-item">
+              <div class="container portfo da-item" data-aos="fade-up">
                 <a href="activity-4.html">
                   <div class="imgBox">
-                    <img src="img/activities/internship.jpg" class="img-responsive" alt="">
+                    <img src="img/activities/internship.jpg" class="img-fluid" alt="">
                     <div class="portfolio-hover-act">
                       <p class="far centered">
                         <b>Getac R&D Design Center</b> <br><br>
@@ -239,81 +233,36 @@
 
 
 
-    <div id="contact">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-8 col-md-offset-2">
-            <h1 class="centered"><strong>Contact</strong> Me</h1>
-            <p>&nbsp;</p>
-            <form class="contact-form php-mail-form" role="form" action="contactform/contactform.php" method="POST">
-
-              <div class="form-group">
-                <input type="name" name="name" class="form-control" id="contact-name" placeholder="Your Name"
-                  data-rule="minlen:4" data-msg="Please enter at least 4 chars">
-                <div class="validate"></div>
-              </div>
-              <div class="form-group">
-                <input type="email" name="email" class="form-control" id="contact-email" placeholder="Your Email"
-                  data-rule="email" data-msg="Please enter a valid email">
-                <div class="validate"></div>
-              </div>
-              <div class="form-group">
-                <input type="text" name="subject" class="form-control" id="contact-subject" placeholder="Subject"
-                  data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject">
-                <div class="validate"></div>
-              </div>
-
-              <div class="form-group">
-                <textarea class="form-control" name="message" id="contact-message" placeholder="Your Message" rows="5"
-                  data-rule="required" data-msg="Please write something for us"></textarea>
-                <div class="validate"></div>
-              </div>
-
-              <div class="loading"></div>
-              <div class="error-message"></div>
-              <div class="sent-message">Your message has been sent. Thank you!</div>
-
-              <div class="form-send">
-                <button type="submit" class="btn btn-large">Send Message</button>
-              </div>
-
-            </form>
-
-          </div>
-        </div>
+    <section id="contact">
+    <div class="container">
+      <p class="eyebrow">Say hello</p>
+      <h2 class="section-title">Contact Me</h2>
+      <p class="section-sub">The quickest ways to reach me.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:waynewu6250@gmail.com">
+          <i class="ion-email" aria-hidden="true"></i>
+          <span><b>Email</b>waynewu6250@gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/ting-wei-wu/" target="_blank" rel="noopener">
+          <i class="ion-social-linkedin" aria-hidden="true"></i>
+          <span><b>LinkedIn</b>in/ting-wei-wu</span>
+        </a>
+        <a class="contact-link" href="https://scholar.google.com/citations?user=jz0gy3wAAAAJ" target="_blank" rel="noopener">
+          <i class="ion-university" aria-hidden="true"></i>
+          <span><b>Google Scholar</b>Publications &amp; citations</span>
+        </a>
       </div>
     </div>
-    <!-- / contact -->
+  </section>
+  <!-- / contact -->
 
   </div>
   <!-- end of white background -->
 
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-4">
-          <span class="copyright wow fadeInUp" style="color: white;">&copy; 2024 <strong>Ting-Wei Wu</strong>. All
-            Rights Reserved</span>
-        </div>
-        <div class="col-md-4 text-center">
-          <a href="#" id="back-to-top"><i class="ion-ios7-arrow-up"></i></a>
-        </div>
-        <div class="col-md-4">
-          <ul class="list-inline social-buttons wow fadeInUp">
-            <li><a class="facebook" href="https://www.facebook.com/profile.php?id=100009608057727"><i
-                  class="ion-social-facebook"></i></a>
-            </li>
-            <li><a class="github" href="https://github.com/waynewu6250"><i class="ion-social-github"></i></a>
-            </li>
-            <li><a class="linkedin" href="https://www.linkedin.com/in/ting-wei-wu/"><i
-                  class="ion-social-linkedin"></i></a>
-            </li>
-            <li><a class="twitter" href="https://twitter.com/waynewu6250?lang=zh-tw"><i
-                  class="ion-social-twitter"></i></a>
-            </li>
-          </ul>
-        </div>
-      </div>
+  <footer class="divider-wrapper-dark site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <span class="copyright">&copy; 2026 <strong>Ting-Wei Wu</strong>. All Rights Reserved</span>
+      <a href="#" id="back-to-top" aria-label="Back to top"><i class="ion-ios7-arrow-up"></i></a>
     </div>
   </footer>
   <!-- / footer -->
@@ -321,26 +270,18 @@
 
   <!-- JavaScript Libraries -->
   <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="lib/php-mail-form/validate.js"></script>
-  <script src="lib/prettyphoto/js/prettyphoto.js"></script>
-  <script src="lib/isotope/isotope.min.js"></script>
-  <script src="lib/hover/hoverdir.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/glightbox/glightbox.min.js"></script>
+  <script src="lib/isotope/isotope.pkgd.min.js"></script>
+  <script src="lib/isotope/imagesloaded.pkgd.min.js"></script>
   <script src="lib/hover/hoverex.min.js"></script>
-
-  <!-- Javascript -->
+  <script src="lib/aos/aos.js"></script>
+  <script src="lib/swiper/swiper-bundle.min.js"></script>
   <script src="js/jquery.backstretch.min.js"></script>
-  <script src="js/retina-1.1.0.min.js"></script>
-  <script src="js/waypoints.min.js"></script>
-  <script src="js/scripts.js"></script>
-
-  <script src="js/wow.min.js"></script>
-  <script src="js/wow.js"></script>
-
-  <!-- Template Main Javascript File -->
   <script src="js/project.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/init.js"></script>
+
+  <!-- Site Javascript -->
+  <script src="js/site.js"></script>
 
 
 
