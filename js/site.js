@@ -9,7 +9,7 @@
 
   // ---- Navbar: solid background once the page is scrolled (CSS does the styling)
   var nav = document.querySelector('.site-nav');
-  var threshold = document.getElementById('h') ? 400 : 60;
+  var threshold = 80;
   function onScroll() {
     if (nav) nav.classList.toggle('scrolled', window.scrollY > threshold);
   }
