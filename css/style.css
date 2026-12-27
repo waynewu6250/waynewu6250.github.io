@@ -185,120 +185,79 @@ a:focus {
 	2.TOP MENUs
 ################################################################# */
 
-#cid {
-    position: relative;
-    bottom: 12px;
+/* Bootstrap 5 navbar */
+.site-nav {
+    background: transparent;
+    padding: 10px 0;
+    transition: background-color .4s, padding .4s, box-shadow .4s;
 }
 
-.navbar {
-    margin-bottom: 0;
-    background: #444;
-    border: 0;
-    -o-transition: all .6s;
-    -moz-transition: all .6s;
-    -webkit-transition: all .6s;
-    -ms-transition: all .6s;
-    transition: all .6s;
+.site-nav.scrolled,
+.site-nav.menu-open {
+    background: rgba(24, 35, 38, 0.92);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .25);
+    padding: 4px 0;
 }
 
-.navbar.navbar-no-bg {
-    background: transparent !important;
+.site-nav .brand-logo {
+    width: 64px;
+    height: 64px;
+    margin-right: 12px;
+    transition: width .4s, height .4s;
 }
 
-.navbar.navbar-no-bg.scrolled {
-    background: rgba(255, 255, 255, 0.5) !important
+.site-nav .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
 }
 
-ul.navbar-nav {
-    font-size: 20px;
-    color: #ffffff;
-    margin-top: 38px;
-}
-
-.navbar-inverse ul.navbar-nav li a {
-    padding-top: 20px;
-    padding-bottom: 20px;
-    color: #fff;
-    opacity: 1;
-}
-
-.navbar-inverse ul.navbar-nav li a:hover {
-    color: #fff;
-    outline: 0;
-    opacity: 0.5;
-}
-
-.navbar-inverse ul.navbar-nav li a:focus {
-    color: #fff;
-    opacity: 1;
-}
-
-.navbar-brand h2 {
+.site-nav .brand-name {
+    font-size: 28px;
     font-weight: 900;
-    color: white;
+    color: #fff;
     letter-spacing: 1px;
-    text-shadow:
-        -1px -1px 0 #000,
-        1px -1px 0 #000,
-        -1px 1px 0 #000,
-        1px 1px 0 #000,
-        2px 2px 2px black;
+    text-shadow: 0 0 2px #000, 1px 1px 3px #000;
 }
 
-.navbar-brand h4 {
+.site-nav .brand-sub {
+    font-size: 17px;
     font-weight: 400;
-    color: white;
+    color: #fff;
     letter-spacing: 1px;
-    text-shadow:
-        -1px -1px 0 #000,
-        1px -1px 0 #000,
-        -1px 1px 0 #000,
-        1px 1px 0 #000,
-        2px 2px 2px black;
+    text-shadow: 0 0 2px #000, 1px 1px 3px #000;
 }
 
-#logo_1 {
-    margin-top: 18px;
-    float: left;
+/* compact bar once scrolled: hide the logo and subtitle */
+.site-nav.scrolled .brand-logo { width: 0; height: 0; margin: 0; }
+.site-nav.scrolled .brand-sub { display: none; }
+.site-nav.scrolled .brand-name { font-size: 22px; text-shadow: none; }
+
+.site-nav .nav-link {
+    font-size: 18px;
+    color: #fff;
+    padding: 8px 12px;
+    text-shadow: 0 0 3px rgba(0, 0, 0, .8);
 }
 
-.navbar-toggle {
-    margin-top: 18px;
-    margin-bottom: 13px;
+.site-nav.scrolled .nav-link { text-shadow: none; }
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+    color: #50d6ff;
 }
 
-button.navbar-toggle,
-.icon-bar {
-    border: 1px solid #2794b6;
+.site-nav .navbar-toggler {
+    border: 1px solid #50d6ff;
+    background: rgba(24, 35, 38, 0.6);
 }
 
-/* Medium devices SECTION */
-@media (max-width: 1000px) {
-    #logo_1 {
-        width: 50px;
-        height: 50px;
-    }
-
-    .navbar-brand h2 {
-        margin-top: 10px;
-        font-size: 25px;
-        font-weight: 500;
-        color: white;
-        letter-spacing: 1px;
-    }
-
-    .navbar-brand h4 {
-        font-size: 20px;
-        font-weight: 100;
-        color: white;
-        letter-spacing: 1px;
-    }
-
-    .navbar-inverse ul.navbar-nav li a {
-        font-size: 15px;
-    }
+@media (max-width: 991.98px) {
+    .site-nav .brand-logo { width: 44px; height: 44px; margin-right: 8px; }
+    .site-nav .brand-name { font-size: 21px; }
+    .site-nav .brand-sub { font-size: 13px; }
+    .site-nav .navbar-collapse { padding: 8px 0 12px; }
 }
-
 
 /*	################################################################
 	3. HEADER SECTIONS
@@ -766,7 +725,7 @@ button.navbar-toggle,
 	8. ACTIVITIES
 ################################################################# */
 
-.swiper-container {
+.swiper {
     width: 100%;
     padding-top: 50px;
     padding-bottom: 50px;
@@ -1359,4 +1318,259 @@ img::-moz-selection {
     padding: 15px;
     font-weight: 600;
     margin: 15px 0;
+}
+
+/*	################################################################
+	12. BOOTSTRAP 5 COMPATIBILITY + MOBILE FIXES
+################################################################# */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* stop scroll-in animations (AOS) from widening the page on phones */
+html,
+body {
+    overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+    html,
+    body {
+        overflow-x: clip;
+    }
+}
+
+/* anchors land below the fixed navbar */
+[id] {
+    scroll-margin-top: 70px;
+}
+
+/* Bootstrap 5 turns .btn transparent on hover; keep the site's colours */
+.btn {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #50d6ff;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #22A7F0;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #22A7F0;
+    --bs-btn-active-border-color: transparent;
+}
+
+.btn-link-2 {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #fff;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #fff;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #fff;
+}
+
+/* Bootstrap 5 adds left padding to every <ul>; these menus are centred */
+.portfolio-menu ul,
+.page-menu ul {
+    padding-left: 0;
+}
+
+/* Latest News: was Calibri (missing on phones -> serif fallback) */
+#news ul {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+#news li {
+    margin-bottom: 6px;
+}
+
+/* Hero lines (was 20pt + double <br>) */
+#h h3.hero-lines {
+    font-size: 20pt;
+    line-height: 2.3;
+}
+
+.hero-tagline {
+    margin: 18px 0 10px;
+    line-height: 1.4;
+}
+
+/* Activity captions use class "far" (Font Awesome) and fell back to a serif font */
+.portfolio-hover-act .far {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+}
+
+/* Hero tagline was 2vmin (~8px on a phone) */
+.hero-tagline {
+    font-size: clamp(15px, 2vmin, 22px);
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Company logos: fixed height, natural width (no stretching) */
+.hero-logo {
+    height: var(--h, 40px);
+    width: auto;
+    margin: 8px 6px;
+    vertical-align: middle;
+}
+
+/* Images with hard-coded width/height attributes in project pages */
+#content-wrapper img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Activities slides */
+.swiper-slide .container {
+    width: 100%;
+}
+
+/* Album grid: 2 columns on phones instead of 1 (column widths for Isotope 3) */
+.portfolio-item {
+    width: 50%;
+}
+
+@media (min-width: 600px) {
+    .portfolio-item { width: 33.333%; }
+}
+
+@media (min-width: 950px) {
+    .portfolio-item { width: 25%; }
+}
+
+@media (min-width: 1200px) {
+    .portfolio-item { width: 20%; }
+}
+
+/* Footer: stack and centre on small screens */
+@media (max-width: 767.98px) {
+    footer .row > div {
+        text-align: center;
+    }
+
+    ul.social-buttons {
+        float: none;
+        padding-left: 0;
+        margin-top: 10px;
+    }
+}
+
+/* ---------- Phones / tablets ---------- */
+@media (max-width: 767.98px) {
+    #h {
+        min-height: 100svh;
+        padding-top: 90px;
+    }
+
+    #h h1 {
+        margin-top: 40px;
+    }
+
+    .hero-logo {
+        height: calc(var(--h, 40px) * .7);
+    }
+
+    #h h3.hero-lines {
+        font-size: 19px;
+        line-height: 1.6;
+    }
+
+    #myname {
+        font-size: 64px;
+        text-align: center;
+    }
+
+    #myname:hover {
+        font-size: 64px;
+    }
+
+    #h .right {
+        text-align: center;
+    }
+
+    #news h1 {
+        font-size: 34px !important;
+    }
+
+    #about-me h1,
+    #skills h1,
+    #research h1 {
+        font-size: 44px !important;
+    }
+
+    .tpl6 h3 {
+        padding-top: 20px;
+        font-size: 13px;
+    }
+
+    .portfolio-menu ul li {
+        margin: 4px;
+        padding: 8px 12px;
+    }
+
+    #project-background,
+    #ntu-background,
+    #ntu-background2 {
+        padding: 30px 0;
+    }
+}
+
+/* iOS Safari ignores/breaks background-attachment: fixed with
+   background-size: cover (image is blown up or not painted). */
+@media (max-width: 991.98px), (hover: none) {
+    #h,
+    #hh,
+    #research,
+    #back,
+    #activity-bg,
+    #sep,
+    #project-background,
+    #ntu-background,
+    #ntu-background2 {
+        background-attachment: scroll !important;
+    }
+}
+
+#activity-bg {
+    background-size: cover;
+    background-position: center;
+}
+
+/* Touch screens have no hover: show captions that were hover-only */
+@media (hover: none) {
+    .imgBox .portfolio-hover-act {
+        background: linear-gradient(to top, rgba(6, 29, 39, .85), rgba(6, 29, 39, .1) 70%);
+    }
+
+    .imgBox .portfolio-hover-act .far {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 6px;
+        margin: 0 10px;
+        font-size: 15px;
+        line-height: 1.35;
+        color: #fff;
+    }
+
+    .imgBox .portfolio-hover-act .far br {
+        display: none;
+    }
+
+    .imgBox .portfolio-hover-act .far b {
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    /* album: no hover overlay; tapping the photo opens the lightbox (site.js) */
+    .portfolio .he-view {
+        display: none;
+    }
+
+    .portfolio .he-wrap {
+        cursor: pointer;
+    }
 }
